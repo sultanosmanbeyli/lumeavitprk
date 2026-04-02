@@ -1,0 +1,118 @@
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: none; /* Предотвращает стандартные свайпы и скролл в браузере */
+}
+
+body {
+    background: #4d4d4d;
+    font-family: sans-serif;
+}
+
+.slider-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-color: #4d4d4d;
+    overflow: hidden;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+    background-size: contain;
+    /* Using contain so full image is visible, or cover. Portfolio usually wants full image visible so contain might be better, but user said 'на весь экран'. Often background-size: cover is what people mean by full screen. Let's use cover or a mix. */
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+    transform: scale(1.05);
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 5;
+    transform: scale(1);
+}
+
+.nav-zone {
+    position: absolute;
+    top: 0;
+    height: 100vh;
+    width: 50vw;
+    z-index: 10;
+    cursor: pointer;
+}
+
+.prev-zone {
+    left: 0;
+}
+
+.next-zone {
+    right: 0;
+}
+
+/* Arrows */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-top: 4px solid rgba(255, 255, 255, 0.7);
+    border-right: 4px solid rgba(255, 255, 255, 0.7);
+    transition: border-color 0.3s;
+}
+
+.left-arrow {
+    left: 40px;
+    transform: translateY(-50%) rotate(-135deg);
+}
+
+.right-arrow {
+    right: 40px;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.nav-zone:hover .arrow {
+    border-color: rgba(255, 255, 255, 1);
+}
+
+/* Indicators */
+.indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: white;
+}
